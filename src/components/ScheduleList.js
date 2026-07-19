@@ -2,6 +2,7 @@ import React from "react";
 import { View, Text } from "react-native";
 import ScheduleCard from "./ScheduleCard";
 
+
 export default function ScheduleList({ tasks }) {
   return (
     <View style={{ marginTop: 10 }}>

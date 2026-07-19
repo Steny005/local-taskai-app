@@ -1,60 +1,36 @@
 import React from "react";
-import {
-  TouchableOpacity,
-  Text,
-  StyleSheet,
-} from "react-native";
+import { TouchableOpacity, Text, ActivityIndicator, StyleSheet } from "react-native";
 
-import colors from "../styles/colors";
-
-export default function ScheduleButton({
-  onPress,
-  disabled,
-}) {
+export default function ScheduleButton({ onPress, disabled, loading }) {
   return (
     <TouchableOpacity
-      style={[
-        styles.button,
-        disabled && styles.disabled,
-      ]}
-      activeOpacity={0.8}
       onPress={onPress}
       disabled={disabled}
+      style={[styles.button, disabled && styles.buttonDisabled]}
     >
-      <Text style={styles.text}>
-        Get Schedule
-      </Text>
+      {loading ? (
+        <ActivityIndicator color="#fff" />
+      ) : (
+        <Text style={styles.text}>Get Schedule</Text>
+      )}
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: colors.primary,
+    backgroundColor: "#6C5CE7",
+    borderRadius: 12,
     paddingVertical: 16,
-    borderRadius: 16,
     alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 20,
-
-    shadowColor: "#6C63FF",
-    shadowOffset: {
-      width: 0,
-      height: 5,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 10,
-
-    elevation: 6,
+    marginTop: 16,
   },
-
-  disabled: {
-    opacity: 0.5,
+  buttonDisabled: {
+    opacity: 0.6,
   },
-
   text: {
     color: "#fff",
+    fontSize: 18,
     fontWeight: "700",
-    fontSize: 17,
   },
 });
